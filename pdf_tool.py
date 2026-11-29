@@ -17,7 +17,7 @@ else:
     APP_DIR = os.path.dirname(os.path.abspath(__file__))
 
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-# Font — per-language readable fonts
+# Font, per-language readable fonts
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 _FONT = {
     "EN": "Segoe UI",
@@ -32,7 +32,7 @@ def _f(lang, size, weight=""):
     return (face, size, weight) if weight else (face, size)
 
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-# Theme — (light, dark) tuples for auto-switch
+# Theme, (light, dark) tuples for auto-switch
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 _T = {
     "bg":           ("#eef0f4", "#181825"),
@@ -63,7 +63,7 @@ _T = {
 }
 
 def ct(k):
-    """Color tuple (light, dark) — CTk auto-selects by appearance mode."""
+    """Color tuple (light, dark), CTk auto-selects by appearance mode."""
     return _T[k]
 
 # Single-mode color (for dynamic status updates)
@@ -88,7 +88,7 @@ I = {
     "mg_body": {
         "EN": "1. Click '+ Add Files' to select PDFs.\n"
               "2. Click a row to select it, then ▲ ▼ to reorder.\n"
-              "3. Click 'Merge' — output saved next to the first file.",
+              "3. Click 'Merge', output saved next to the first file.",
         "KO": "1. '+ 파일 추가'로 PDF를 선택합니다.\n"
               "2. 항목을 클릭 선택 후 ▲ ▼로 순서를 변경합니다.\n"
               "3. '합치기 실행' → 첫 번째 파일 폴더에 저장됩니다.",
@@ -105,9 +105,9 @@ I = {
     "mg_run":       {"EN": "Merge",            "KO": "합치기 실행",       "JA": "結合実行"},
     "mg_warn":      {"EN": "Add at least 2 PDFs.", "KO": "2개 이상 추가하세요.", "JA": "2つ以上追加してください。"},
     "merging":      {"EN": "Merging...",       "KO": "합치는 중...",       "JA": "結合中..."},
-    "mg_done":      {"EN": "Done — {p}p from {f} files",
-                     "KO": "완료 — {f}개 파일, {p}페이지",
-                     "JA": "完了 — {f}ファイル、{p}ページ"},
+    "mg_done":      {"EN": "Done, {p}p from {f} files",
+                     "KO": "완료, {f}개 파일, {p}페이지",
+                     "JA": "完了, {f}ファイル、{p}ページ"},
     "saved":        {"EN": "Saved:\n{path}",   "KO": "저장됨:\n{path}",   "JA": "保存先:\n{path}"},
     "added_n":      {"EN": "{n} file(s) added","KO": "{n}개 추가됨",      "JA": "{n}件追加"},
     "removed":      {"EN": "'{name}' removed", "KO": "'{name}' 제거됨",   "JA": "「{name}」削除"},
@@ -145,14 +145,14 @@ I = {
     "e_pg_fmt":     {"EN": "Invalid page format.","KO": "형식이 올바르지 않습니다.","JA": "形式が正しくありません。"},
     "w_no_pg":      {"EN": "No valid pages.",  "KO": "유효한 페이지 없음.","JA": "有効なページなし。"},
     "extracting":   {"EN": "Extracting...",    "KO": "추출 중...",         "JA": "抽出中..."},
-    "ex_done":      {"EN": "Done — {n} pages extracted",
-                     "KO": "완료 — {n}페이지 추출",     "JA": "完了 — {n}ページ抽出"},
-    "loaded":       {"EN": "'{name}' — {n}p",  "KO": "'{name}' — {n}p",   "JA": "「{name}」— {n}p"},
+    "ex_done":      {"EN": "Done, {n} pages extracted",
+                     "KO": "완료, {n}페이지 추출",     "JA": "完了, {n}ページ抽出"},
+    "loaded":       {"EN": "'{name}', {n}p",  "KO": "'{name}', {n}p",   "JA": "「{name}」、{n}p"},
     # Split
     "sp_title":     {"EN": "How it works",     "KO": "사용 방법",         "JA": "使い方"},
     "sp_body": {
         "EN": "1. Select a PDF.\n"
-              "2. Click 'Split' — each page becomes a separate PDF.\n"
+              "2. Click 'Split', each page becomes a separate PDF.\n"
               "Files: original_page1.pdf, _page2.pdf, ...\n"
               "All saved in the same folder.",
         "KO": "1. PDF를 선택합니다.\n"
@@ -174,7 +174,7 @@ I = {
         "JA": "{n}ファイル:\n  {b}_page1.pdf … {b}_page{n}.pdf",
     },
     "splitting":    {"EN": "Splitting… {i}/{n}","KO": "분리 중… {i}/{n}",  "JA": "分割中… {i}/{n}"},
-    "sp_done":      {"EN": "Done — {n} files", "KO": "완료 — {n}개 파일", "JA": "完了 — {n}ファイル"},
+    "sp_done":      {"EN": "Done, {n} files", "KO": "완료, {n}개 파일", "JA": "完了, {n}ファイル"},
     "n_created":    {"EN": "{n} files created:\n{d}",
                      "KO": "{n}개 파일 생성:\n{d}",      "JA": "{n}ファイル作成:\n{d}"},
     # Shared
@@ -227,7 +227,7 @@ class SimplePDFTool(ctk.CTk):
         self._tab_keys = ["tab_merge", "tab_extract", "tab_split"]
         self._cur_tab = "tab_merge"
 
-        # Build UI once — never destroyed
+        # Build UI once, never destroyed
         self._build_header()
         self._build_tab_bar()
         self._build_merge()

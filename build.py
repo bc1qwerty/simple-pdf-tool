@@ -1,4 +1,4 @@
-"""PyInstaller build script — single exe"""
+"""PyInstaller build script, single exe"""
 import PyInstaller.__main__
 import os
 
